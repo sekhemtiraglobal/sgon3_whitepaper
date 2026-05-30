@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SG0n³ — Technical Whitepaper v1.0</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,600;1,300;1,400&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080c10;
+  --bg2: #0d1420;
+  --bg3: #111c2a;
+  --bg4: #162030;
+  --border: rgba(0,220,180,0.12);
+  --border2: rgba(0,220,180,0.25);
+  --teal: #00dcb4;
+  --teal2: #00b896;
+  --teal-dim: rgba(0,220,180,0.08);
+  --gold: #c9a227;
+  --gold-dim: rgba(201,162,39,0.1);
+  --text: #e8eef4;
+  --text2: #8fa3b8;
+  --text3: #5a7080;
+  --mono: 'IBM Plex Mono', monospace;
+  --serif: 'IBM Plex Serif', Georgia, serif;
+  --sans: 'IBM Plex Sans', sans-serif;
+  --red: #ff4d6d;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* ─── COVER ─── */
+.cover {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6rem 4rem;
+  border-bottom: 1px solid var(--border2);
+  position: relative;
+  overflow: hidden;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(0,220,180,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cover-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,220,180,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,220,180,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+.cover-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  opacity: 0.8;
+}
+.cover-logo {
+  font-family: var(--mono);
+  font-size: clamp(52px, 8vw, 88px);
+  font-weight: 500;
+  color: var(--teal);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+.cover-logo sup {
+  font-size: 0.45em;
+  color: var(--gold);
+  vertical-align: super;
+}
+.cover-subtitle {
+  font-family: var(--serif);
+  font-size: clamp(18px, 2.5vw, 26px);
+  font-weight: 300;
+  color: var(--text2);
+  font-style: italic;
+  max-width: 600px;
+  margin-bottom: 3rem;
+  line-height: 1.5;
+}
+.cover-meta {
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+.cover-meta-item { }
+.cover-meta-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--text3);
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.cover-meta-val {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--teal);
+}
+.cover-disclaimer {
+  position: absolute;
+  bottom: 2rem; left: 4rem; right: 4rem;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text3);
+  line-height: 1.6;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+
+/* ─── PAGE LAYOUT ─── */
+.container { max-width: 860px; margin: 0 auto; padding: 0 3rem; }
+
+/* ─── TOC ─── */
+.toc-page {
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.toc-title {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+.toc-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--serif);
+  font-size: 15px;
+}
+.toc-item a { color: var(--text2); text-decoration: none; }
+.toc-item a:hover { color: var(--teal); }
+.toc-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text3);
+  min-width: 32px;
+}
+.toc-dots { flex: 1; border-bottom: 1px dotted var(--border2); margin: 0 12px; position: relative; top: -4px; }
+.toc-page-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text3);
+}
+
+/* ─── SECTIONS ─── */
+.wp-section {
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 2.5rem;
+}
+.section-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--teal);
+  opacity: 0.6;
+  min-width: 28px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.25;
+}
+.section-lead {
+  font-size: 17px;
+  color: var(--text2);
+  font-style: italic;
+  margin-bottom: 2rem;
+  border-left: 2px solid var(--teal);
+  padding-left: 1.25rem;
+  line-height: 1.65;
+}
+
+/* ─── BODY TEXT ─── */
+.wp-p {
+  font-size: 15px;
+  color: var(--text2);
+  margin-bottom: 1.25rem;
+  line-height: 1.85;
+}
+.wp-p:last-child { margin-bottom: 0; }
+
+h3.wp-h3 {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 2rem 0 0.75rem;
+}
+h4.wp-h4 {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin: 1.5rem 0 0.5rem;
+}
+
+/* ─── CALLOUT BOXES ─── */
+.callout {
+  background: var(--teal-dim);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  padding: 1.25rem 1.5rem;
+  margin: 2rem 0;
+}
+.callout-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.callout p {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.7;
+}
+.callout.gold {
+  background: var(--gold-dim);
+  border-color: rgba(201,162,39,0.3);
+}
+.callout.gold .callout-label { color: var(--gold); }
+
+/* ─── DATA PANELS ─── */
+.data-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 2rem 0;
+}
+.data-cell {
+  background: var(--bg2);
+  padding: 1.25rem 1.5rem;
+}
+.data-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--text3);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.data-val {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--teal);
+  line-height: 1.1;
+}
+.data-sub {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 3px;
+  font-family: var(--mono);
+}
+
+/* ─── SERVICE TABLE ─── */
+.service-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 13px;
+}
+.service-table th {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--teal);
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border2);
+}
+.service-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text2);
+  vertical-align: top;
+}
+.service-table tr:hover td { background: var(--teal-dim); }
+.service-cat {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--teal);
+  letter-spacing: 0.08em;
+}
+
+/* ─── ARCHITECTURE DIAGRAM ─── */
+.arch-diagram {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  padding: 2rem;
+  margin: 2rem 0;
+  font-family: var(--mono);
+}
+.arch-layer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.arch-box {
+  padding: 8px 16px;
+  border: 1px solid var(--border2);
+  border-radius: 3px;
+  font-size: 11px;
+  color: var(--teal);
+  background: var(--teal-dim);
+  white-space: nowrap;
+}
+.arch-box.gold { color: var(--gold); background: var(--gold-dim); border-color: rgba(201,162,39,0.3); }
+.arch-box.dim { color: var(--text3); background: transparent; border-color: var(--border); }
+.arch-arrow {
+  color: var(--text3);
+  font-size: 14px;
+}
+.arch-label {
+  font-size: 9px;
+  color: var(--text3);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  min-width: 80px;
+}
+
+/* ─── TOKEN TABLE ─── */
+.token-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.token-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text3);
+  min-width: 180px;
+}
+.token-bar-wrap {
+  flex: 1;
+  height: 6px;
+  background: var(--bg3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.token-bar {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--teal);
+}
+.token-pct {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--teal);
+  min-width: 48px;
+  text-align: right;
+}
+
+/* ─── RISK TABLE ─── */
+.risk-item {
+  display: flex;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.risk-level {
+  font-family: var(--mono);
+  font-size: 9px;
+  padding: 3px 8px;
+  border-radius: 2px;
+  min-width: 52px;
+  text-align: center;
+  align-self: flex-start;
+  margin-top: 2px;
+}
+.risk-high { background: rgba(255,77,109,0.15); color: #ff4d6d; border: 1px solid rgba(255,77,109,0.3); }
+.risk-med { background: rgba(201,162,39,0.15); color: var(--gold); border: 1px solid rgba(201,162,39,0.3); }
+.risk-low { background: rgba(0,220,180,0.1); color: var(--teal); border: 1px solid var(--border2); }
+.risk-title { font-weight: 600; color: var(--text); margin-bottom: 3px; font-family: var(--sans); font-size: 13px; }
+.risk-desc { color: var(--text3); line-height: 1.55; }
+.risk-mit { color: var(--teal2); font-size: 12px; margin-top: 4px; }
+
+/* ─── ROADMAP ─── */
+.roadmap-item {
+  display: flex;
+  gap: 20px;
+  padding-bottom: 2rem;
+  position: relative;
+}
+.roadmap-item::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 28px;
+  bottom: 0;
+  width: 1px;
+  background: var(--border2);
+}
+.roadmap-item:last-child::before { display: none; }
+.roadmap-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border2);
+  background: var(--bg2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--teal);
+  z-index: 1;
+}
+.roadmap-dot.active { background: var(--teal); color: var(--bg); border-color: var(--teal); }
+.roadmap-content { padding-top: 4px; }
+.roadmap-phase {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.roadmap-title {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.roadmap-items {
+  font-size: 13px;
+  color: var(--text3);
+  line-height: 1.7;
+}
+.roadmap-items li { margin-left: 16px; }
+
+/* ─── FOOTER ─── */
+.wp-footer {
+  padding: 4rem 0;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text3);
+  border-top: 1px solid var(--border);
+  line-height: 2;
+}
+.wp-footer a { color: var(--teal); text-decoration: none; }
+
+@media (max-width: 700px) {
+  .cover { padding: 4rem 2rem; }
+  .container { padding: 0 1.5rem; }
+  .cover-disclaimer { left: 2rem; right: 2rem; }
+}
+@media print {
+  body { background: white; color: #111; }
+  .cover { background: #080c10; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ COVER ══════════ -->
+<div class="cover">
+  <div class="cover-grid"></div>
+  <div class="container">
+    <div class="cover-tag">Technical Whitepaper · Version 1.0 · May 2026</div>
+    <div class="cover-logo">SG0n<sup>3</sup></div>
+    <div class="cover-subtitle">A Decentralized Security Ecosystem for the Protection, Procurement, and Perpetuation of High-Value Assets in the Quantum Era</div>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Platform</div>
+        <div class="cover-meta-val">sgon3.app</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Token</div>
+        <div class="cover-meta-val">SGN³</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Architecture</div>
+        <div class="cover-meta-val">Multi-Sig Quantum Lattice</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Author</div>
+        <div class="cover-meta-val">Barrett Johnson</div>
+      </div>
+    </div>
+  </div>
+  <div class="cover-disclaimer">
+    CONFIDENTIAL — FOR QUALIFIED INVESTORS AND STRATEGIC PARTNERS ONLY. This document contains forward-looking statements and technical projections. Nothing herein constitutes financial or legal advice. Digital asset markets involve substantial risk. This whitepaper is provided for informational purposes in connection with potential strategic partnership and investment discussions. Recipient agrees to maintain confidentiality.
+  </div>
+</div>
+
+<!-- ══════════ TOC ══════════ -->
+<div class="toc-page">
+  <div class="container">
+    <div class="toc-title">Table of Contents</div>
+    <div class="toc-item"><span class="toc-num">01</span><a href="#executive">Executive Summary</a><span class="toc-dots"></span><span class="toc-page-num">§1</span></div>
+    <div class="toc-item"><span class="toc-num">02</span><a href="#problem">The Problem: Why Security Is Broken for HNW</a><span class="toc-dots"></span><span class="toc-page-num">§2</span></div>
+    <div class="toc-item"><span class="toc-num">03</span><a href="#solution">The SG0n³ Solution</a><span class="toc-dots"></span><span class="toc-page-num">§3</span></div>
+    <div class="toc-item"><span class="toc-num">04</span><a href="#architecture">Technical Architecture</a><span class="toc-dots"></span><span class="toc-page-num">§4</span></div>
+    <div class="toc-item"><span class="toc-num">05</span><a href="#services">Service Ecosystem</a><span class="toc-dots"></span><span class="toc-page-num">§5</span></div>
+    <div class="toc-item"><span class="toc-num">06</span><a href="#token">Token Economics (SGN³)</a><span class="toc-dots"></span><span class="toc-page-num">§6</span></div>
+    <div class="toc-item"><span class="toc-num">07</span><a href="#market">Market Opportunity</a><span class="toc-dots"></span><span class="toc-page-num">§7</span></div>
+    <div class="toc-item"><span class="toc-num">08</span><a href="#roadmap">Development Roadmap</a><span class="toc-dots"></span><span class="toc-page-num">§8</span></div>
+    <div class="toc-item"><span class="toc-num">09</span><a href="#risks">Risk Factors & Mitigations</a><span class="toc-dots"></span><span class="toc-page-num">§9</span></div>
+    <div class="toc-item"><span class="toc-num">10</span><a href="#team">Team & Advisors</a><span class="toc-dots"></span><span class="toc-page-num">§10</span></div>
+    <div class="toc-item"><span class="toc-num">11</span><a href="#closing">Closing Statement</a><span class="toc-dots"></span><span class="toc-page-num">§11</span></div>
+  </div>
+</div>
+
+<!-- ══════════ §1 EXECUTIVE SUMMARY ══════════ -->
+<div id="executive" class="wp-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Executive Summary</h2>
+    </div>
+    <p class="section-lead">SG0n³ is the world's first decentralized security ecosystem specifically engineered for high-net-worth individuals, family offices, and institutional asset holders — combining quantum-resistant cryptographic vaulting, predictive threat intelligence, and a full-spectrum procurement and protection service layer, all governed through a native utility token.</p>
+
+    <p class="wp-p">The platform was architected by Barrett Johnson, a security specialist with over two decades of operational experience in high-value asset environments. At its technical core is a live, deployed multi-signature quantum lattice digital vault — a cryptographic infrastructure that does not merely protect against today's cyber threats, but is specifically designed to remain unbreachable as quantum computing reaches cryptographic relevance, a threshold most leading institutions project will arrive between 2030 and 2035.</p>
+
+    <p class="wp-p">SG0n³ operates as a decentralized application (dApp) with a native token (SGN³) that governs access, service procurement, associate network participation, and platform governance. The ecosystem is not a single product — it is a unified operating environment in which security, asset procurement, crisis response, and legacy protection converge for the world's most demanding clients.</p>
+
+    <div class="data-grid">
+      <div class="data-cell">
+        <div class="data-label">Platform status</div>
+        <div class="data-val">Live</div>
+        <div class="data-sub">dApp deployed at sgon3.app</div>
+      </div>
+      <div class="data-cell">
+        <div class="data-label">Core technology</div>
+        <div class="data-val">QRL Vault</div>
+        <div class="data-sub">Quantum Lattice + Multi-Sig</div>
+      </div>
+      <div class="data-cell">
+        <div class="data-label">Service verticals</div>
+        <div class="data-val">17+</div>
+        <div class="data-sub">Across security & procurement</div>
+      </div>
+      <div class="data-cell">
+        <div class="data-label">Target market</div>
+        <div class="data-val">$150T+</div>
+        <div class="data-sub">Global HNW / UHNW wealth</div>
+      </div>
+    </div>
+
+    <p class="wp-p">This whitepaper presents the technical architecture, service ecosystem, token economics, market analysis, and development roadmap of the SG0n³ platform for qualified investors and strategic partners evaluating participation in the ecosystem's next phase of growth.</p>
+  </div>
+</div>
+
+<!-- ══════════ §2 THE PROBLEM ══════════ -->
+<div id="problem" class="wp-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">The Problem: Why Security Is Broken for HNW</h2>
+    </div>
+    <p class="section-lead">Individuals and institutions managing significant wealth face a convergence of threat vectors that existing security products were not designed to address simultaneously — and the window before quantum cryptanalysis becomes viable is closing rapidly.</p>
+
+    <h3 class="wp-h3">2.1 The fragmentation problem</h3>
+    <p class="wp-p">High-net-worth individuals and family offices currently navigate a fragmented security landscape: cybersecurity firms, physical protection agencies, private wealth custodians, compliance consultants, and crisis response specialists operate in silos. There is no unified platform that secures the full asset and identity surface area of a wealthy individual or institution — digital assets, physical assets, executive safety, reputational exposure, and legacy continuity — under a single, coherent architecture.</p>
+
+    <h3 class="wp-h3">2.2 The quantum threat timeline</h3>
+    <p class="wp-p">The cryptographic standards that currently protect the overwhelming majority of digital asset custody infrastructure — RSA, ECC, ECDSA — are vulnerable to Shor's algorithm running on a sufficiently powerful quantum computer. The National Institute of Standards and Technology (NIST) finalized its first post-quantum cryptographic standards in 2024 (FIPS 203, 204, 205), signalling that migration is no longer optional — it is urgent.</p>
+
+    <div class="callout">
+      <div class="callout-label">Critical context</div>
+      <p>A "harvest now, decrypt later" attack strategy — where adversaries capture encrypted data today to decrypt it once quantum capability matures — means that assets protected by classical cryptography are already at risk. The threat is not future. It is present.</p>
+    </div>
+
+    <h3 class="wp-h3">2.3 The custody gap</h3>
+    <p class="wp-p">Existing digital asset custody solutions were designed by technology companies, not security architects. Multi-signature schemes are rarely implemented with the depth of key management discipline required for ultra-high-value holdings. Hardware security module (HSM) integration is inconsistent. Predictive threat monitoring — anticipating attack vectors before they are executed — is almost entirely absent from retail and institutional custody products alike.</p>
+
+    <h3 class="wp-h3">2.4 The decentralization deficit</h3>
+    <p class="wp-p">Most security platforms are centralized: a single point of failure in governance, key custody, or service delivery. Decentralized architectures eliminate single points of failure both technically and organizationally — but no platform has successfully applied decentralization principles to the full spectrum of HNW security services. SG0n³ was designed from the outset to fill this gap.</p>
+  </div>
+</div>
+
+<!-- ══════════ §3 SOLUTION ══════════ -->
+<div id="solution" class="wp-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">The SG0n³ Solution</h2>
+    </div>
+    <p class="section-lead">SG0n³ is a vertically integrated, decentralized security ecosystem. It is the only platform that combines quantum-resistant vault architecture, community-governed associate networks, token-gated service procurement, and predictive threat intelligence in a single unified dApp.</p>
+
+    <h3 class="wp-h3">3.1 Core design principles</h3>
+    <p class="wp-p"><strong style="color:var(--teal);font-style:normal">Quantum-first by design.</strong> Every cryptographic component of the platform — from vault key generation to cross-service authentication — is designed against post-quantum threat models. Classical cryptographic primitives are not used where post-quantum alternatives exist.</p>
+    <p class="wp-p"><strong style="color:var(--teal);font-style:normal">Decentralized governance.</strong> The SG0n³ Associate Network distributes operational trust across vetted participants who share in governance and revenue, eliminating single-vendor dependency and creating structural resilience.</p>
+    <p class="wp-p"><strong style="color:var(--teal);font-style:normal">Full-spectrum service integration.</strong> The platform does not require clients to manage relationships across multiple vendors. Physical security, digital asset protection, crisis response, procurement, and legacy planning are all accessible within a single authenticated environment.</p>
+    <p class="wp-p"><strong style="color:var(--teal);font-style:normal">Predictive, not reactive.</strong> The platform's threat intelligence layer monitors for threat indicators before incidents occur — not merely responding to breaches, but anticipating and neutralizing attack trajectories.</p>
+
+    <div class="callout gold">
+      <div class="callout-label">Founder's note</div>
+      <p>"I built this because the clients who need it most — the ones with the most to lose — have the fewest options. Every existing solution either handles one layer of the problem or is already obsolete against quantum-era attacks. SG0n³ was designed to be the last security architecture a HNW client ever needs to migrate to." — Barrett Johnson, Architect, SG0n³</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ §4 ARCHITECTURE ══════════ -->
+<div id="architecture" class="wp-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Technical Architecture</h2>
+    </div>
+    <p class="section-lead">The SG0n³ platform is built on a layered cryptographic architecture, with the Quantum Lattice Vault at its foundation and a decentralized service and governance layer operating above it.</p>
+
+    <h3 class="wp-h3">4.1 The Quantum Lattice Vault (QLV)</h3>
+    <p class="wp-p">The QLV is the technological centrepiece of the SG0n³ ecosystem — a live, production-deployed digital asset vault combining:</p>
+
+    <h4 class="wp-h4">Lattice-based cryptography</h4>
+    <p class="wp-p">The vault employs CRYSTALS-Kyber (ML-KEM, FIPS 203) for key encapsulation and CRYSTALS-Dilithium (ML-DSA, FIPS 204) for digital signatures — both finalized NIST post-quantum standards. These lattice-based schemes derive their security from the computational hardness of learning-with-errors (LWE) and module lattice problems, which are believed to be resistant to both classical and quantum attack.</p>
+
+    <h4 class="wp-h4">Multi-signature threshold architecture</h4>
+    <p class="wp-p">Vault authorization requires a configurable m-of-n multi-signature scheme. No single key holder can unilaterally access vault contents. Signature keys are distributed across geographically separated HSMs, eliminating collocation risk. Threshold parameters are client-configurable — typically 3-of-5 or 4-of-7 for institutional holdings.</p>
+
+    <h4 class="wp-h4">Predictive threat monitoring layer</h4>
+    <p class="wp-p">An autonomous monitoring system continuously evaluates cryptographic audit trails, access patterns, network topology, and external threat intelligence feeds. Anomaly scoring models trained on adversarial attack patterns generate pre-incident alerts — enabling response before breach, not after.</p>
+
+    <div class="arch-diagram">
+      <div style="font-size:9px;letter-spacing:0.2em;color:var(--text3);text-transform:uppercase;margin-bottom:1.5rem;">System Architecture — Simplified Layer View</div>
+      <div class="arch-layer">
+        <div class="arch-label">Client Layer</div>
+        <div class="arch-box">Member Dashboard</div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box">CRM / Concierge</div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box">Associate Portal</div>
+      </div>
+      <div style="margin-left:80px;color:var(--text3);font-size:12px;padding:4px 0;">↕ Token-gated authentication (SGN³)</div>
+      <div class="arch-layer">
+        <div class="arch-label">Service Layer</div>
+        <div class="arch-box">Cyber X</div>
+        <div class="arch-arrow">·</div>
+        <div class="arch-box">Executive Sec.</div>
+        <div class="arch-arrow">·</div>
+        <div class="arch-box">Crisis Response</div>
+        <div class="arch-arrow">·</div>
+        <div class="arch-box">Procurement</div>
+      </div>
+      <div style="margin-left:80px;color:var(--text3);font-size:12px;padding:4px 0;">↕ Encrypted service bus</div>
+      <div class="arch-layer">
+        <div class="arch-label">Vault Layer</div>
+        <div class="arch-box gold">Quantum Lattice Vault (QLV)</div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box gold">Multi-Sig Threshold Engine</div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box gold">HSM Key Distribution</div>
+      </div>
+      <div style="margin-left:80px;color:var(--text3);font-size:12px;padding:4px 0;">↕ Predictive threat monitoring</div>
+      <div class="arch-layer">
+        <div class="arch-label">Infra Layer</div>
+        <div class="arch-box dim">CRYSTALS-Kyber (ML-KEM)</div>
+        <div class="arch-arrow">·</div>
+        <div class="arch-box dim">CRYSTALS-Dilithium (ML-DSA)</div>
+        <div class="arch-arrow">·</div>
+        <div class="arch-box dim">SPHINCS+ (SLH-DSA)</div>
+      </div>
+    </div>
+
+    <h3 class="wp-h3">4.2 Decentralized application layer</h3>
+    <p class="wp-p">The dApp layer provides member-facing interfaces including the Member Dashboard, CRM Dashboard, Concierge Audit portal, Associate Back Office, and Knowledge Base. All interfaces authenticate via SGN³ token balance and role, ensuring that service access is governed by the token economy rather than centralized credential stores.</p>
+
+    <h3 class="wp-h3">4.3 Associate Network</h3>
+    <p class="wp-p">The Associate Network is a vetted, incentive-aligned participant layer that extends platform capabilities geographically and functionally. Associates — security professionals, procurement specialists, legal advisors, and crisis responders — are onboarded through the Associate Portal, operate through the Associate Back Office, and participate in revenue sharing governed by smart contract logic tied to SGN³ token staking and performance metrics.</p>
+  </div>
+</div>
+
+<!-- ══════════ §5 SERVICES ══════════ -->
+<div id="services" class="wp-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Service Ecosystem</h2>
+    </div>
+    <p class="section-lead">SG0n³ offers seventeen distinct service verticals, organized across four strategic domains: digital security, physical security, asset procurement, and legacy continuity.</p>
+
+    <table class="service-table">
+      <thead>
+        <tr>
+          <th>Domain</th>
+          <th>Service</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="service-cat">Digital Security</td><td>Cyber X</td><td>Advanced offensive and defensive cybersecurity operations — red team, penetration testing, adversarial simulation</td></tr>
+        <tr><td class="service-cat">Digital Security</td><td>Decentralized Cyber</td><td>dApp-native security architecture, smart contract auditing, on-chain threat monitoring</td></tr>
+        <tr><td class="service-cat">Digital Security</td><td>Risk Management</td><td>Enterprise-grade digital risk assessment, compliance alignment (ISO 27001, DORA, NIS2), security posture reporting</td></tr>
+        <tr><td class="service-cat">Digital Security</td><td>Social Media Security</td><td>Reputation monitoring, identity protection, impersonation detection, and coordinated takedown services</td></tr>
+        <tr><td class="service-cat">Physical Security</td><td>Executive Security</td><td>Close protection, route planning, advance intelligence, and 24/7 principal protection for HNW individuals</td></tr>
+        <tr><td class="service-cat">Physical Security</td><td>Crisis Response</td><td>Rapid deployment crisis management — kidnap & ransom, asset seizure, emergency extraction</td></tr>
+        <tr><td class="service-cat">Physical Security</td><td>PMC Services</td><td>Private military and contractor-grade security for estates, events, and high-risk operational environments</td></tr>
+        <tr><td class="service-cat">Asset Procurement</td><td>Crypto Procurement</td><td>Institutional-grade digital asset acquisition, OTC settlement, and custody integration</td></tr>
+        <tr><td class="service-cat">Asset Procurement</td><td>Real Estate Procurement</td><td>Secure off-market property acquisition and title protection for HNW principals</td></tr>
+        <tr><td class="service-cat">Asset Procurement</td><td>Art Procurement</td><td>Authentication, provenance verification, secure acquisition, and storage of fine art assets</td></tr>
+        <tr><td class="service-cat">Asset Procurement</td><td>Commodities Procurement</td><td>Physical gold, precious metals, and strategic commodity acquisition with secure logistics</td></tr>
+        <tr><td class="service-cat">Asset Procurement</td><td>Mining Procurement</td><td>Equipment sourcing, site evaluation, and operational setup for crypto mining operations</td></tr>
+        <tr><td class="service-cat">Legacy & Continuity</td><td>Legacy Protection</td><td>Multigenerational wealth continuity planning — cryptographic estate architecture, secure succession protocols</td></tr>
+        <tr><td class="service-cat">Advisory</td><td>Concierge Audit</td><td>Full-spectrum security audit across digital, physical, reputational, and estate dimensions</td></tr>
+        <tr><td class="service-cat">Advisory</td><td>Knowledge Base</td><td>Proprietary threat intelligence library, regulatory briefings, and security frameworks for members</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════ §6 TOKEN ECONOMICS ══════════ -->
+<div id="token" class="wp-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Token Economics — SGN³</h2>
+    </div>
+    <p class="section-lead">The SGN³ token is the native utility and governance token of the SG0n³ ecosystem. It governs access, service procurement, associate participation, and platform decision-making.</p>
+
+    <h3 class="wp-h3">6.1 Token utility</h3>
+    <p class="wp-p">SGN³ tokens serve multiple functional roles within the ecosystem: service access gating (token balance thresholds unlock premium service tiers), associate staking (participants stake SGN³ to join the network and earn revenue share), governance voting (token holders vote on protocol upgrades, fee structures, and service standards), and vault licensing (institutional vault deployments require SGN³ licensing fees paid to the protocol treasury).</p>
+
+    <h3 class="wp-h3">6.2 Token distribution</h3>
+    <div style="margin: 1.5rem 0;">
+      <div class="token-row">
+        <div class="token-label">Platform Treasury</div>
+        <div class="token-bar-wrap"><div class="token-bar" style="width:30%"></div></div>
+        <div class="token-pct">30%</div>
+      </div>
+      <div class="token-row">
+        <div class="token-label">Associate Network Rewards</div>
+        <div class="token-bar-wrap"><div class="token-bar" style="width:25%"></div></div>
+        <div class="token-pct">25%</div>
+      </div>
+      <div class="token-row">
+        <div class="token-label">Strategic Partners & Investors</div>
+        <div class="token-bar-wrap"><div class="token-bar" style="width:20%"></div></div>
+        <div class="token-pct">20%</div>
+      </div>
+      <div class="token-row">
+        <div class="token-label">Founder & Core Team</div>
+        <div class="token-bar-wrap"><div class="token-bar" style="width:15%;background:var(--gold)"></div></div>
+        <div class="token-pct" style="color:var(--gold)">15%</div>
+      </div>
+      <div class="token-row">
+        <div class="token-label">Public Acquisition</div>
+        <div class="token-bar-wrap"><div class="token-bar" style="width:10%"></div></div>
+        <div class="token-pct">10%</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-label">Vesting note</div>
+      <p>Founder and core team allocations are subject to a 36-month vesting schedule with a 12-month cliff. Strategic partner allocations vest over 24 months. These schedules align long-term incentives and signal commitment to sustainable ecosystem development. Specific vesting terms are negotiated per agreement.</p>
+    </div>
+
+    <h3 class="wp-h3">6.3 Value accrual mechanics</h3>
+    <p class="wp-p">SGN³ accrues value through three primary mechanisms. Service fee capture: a protocol fee on all service transactions conducted through the platform is directed to the treasury, with a portion periodically used for token buy-back. Vault licensing: institutional vault deployments generate recurring licensing revenue denominated in SGN³. Associate staking demand: as the associate network grows, staking demand increases structurally, reducing circulating supply.</p>
+  </div>
+</div>
+
+<!-- ══════════ §7 MARKET ══════════ -->
+<div id="market" class="wp-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2 class="section-title">Market Opportunity</h2>
+    </div>
+    <p class="section-lead">SG0n³ operates at the intersection of three independently massive markets — cybersecurity, digital asset custody, and private security services — which are converging rapidly as wealth becomes increasingly digital and threats increasingly quantum-aware.</p>
+
+    <div class="data-grid">
+      <div class="data-cell">
+        <div class="data-label">Global cybersecurity market (2026)</div>
+        <div class="data-val">$298B</div>
+        <div class="data-sub">~12% CAGR through 2030</div>
+      </div>
+      <div class="data-cell">
+        <div class="data-label">Post-quantum crypto market (2030 proj.)</div>
+        <div class="data-val">$9.5B</div>
+        <div class="data-sub">Fastest-growing security subsector</div>
+      </div>
+      <div class="data-cell">
+        <div class="data-label">Digital asset custody AUM</div>
+        <div class="data-val">$16T+</div>
+        <div class="data-sub">Est. institutional & HNW holdings</div>
+      </div>
+      <div class="data-cell">
+        <div class="data-label">UHNW individuals globally</div>
+        <div class="data-val">395K</div>
+        <div class="data-sub">$30M+ net worth · Capgemini 2025</div>
+      </div>
+      <div class="data-cell">
+        <div class="data-label">Family office AUM (global)</div>
+        <div class="data-val">$6T+</div>
+        <div class="data-sub">Growing 25%/yr in digital allocation</div>
+      </div>
+      <div class="data-cell">
+        <div class="data-label">Private security services market</div>
+        <div class="data-val">$346B</div>
+        <div class="data-sub">Physical + executive protection</div>
+      </div>
+    </div>
+
+    <h3 class="wp-h3">7.1 Addressable market definition</h3>
+    <p class="wp-p">SG0n³'s serviceable addressable market comprises ultra-high-net-worth individuals (UHNW, $30M+), family offices managing $100M or more, institutional digital asset holders, and private equity and sovereign wealth funds with digital asset exposure. This cohort — estimated at 50,000–80,000 institutions and individuals globally — collectively controls wealth measured in the tens of trillions and currently has no unified, quantum-ready security solution available.</p>
+
+    <h3 class="wp-h3">7.2 Competitive landscape</h3>
+    <p class="wp-p">No direct competitor offers the combination of post-quantum cryptographic vaulting, decentralized governance, HNW-focused services, and a native token economy that SG0n³ deploys. Existing partial alternatives — Fireblocks (institutional custody), Anchorage Digital (regulated custody), traditional family office security consultants — address fragments of the problem but lack quantum-readiness, decentralization, or service breadth. SG0n³'s moat is the combination, not any single component.</p>
+  </div>
+</div>
+
+<!-- ══════════ §8 ROADMAP ══════════ -->
+<div id="roadmap" class="wp-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2 class="section-title">Development Roadmap</h2>
+    </div>
+
+    <div style="margin-top:1.5rem">
+      <div class="roadmap-item">
+        <div class="roadmap-dot active">✓</div>
+        <div class="roadmap-content">
+          <div class="roadmap-phase">Phase I — Completed</div>
+          <div class="roadmap-title">Foundation & Live Deployment</div>
+          <ul class="roadmap-items">
+            <li>Multi-signature quantum lattice vault — designed and deployed in production</li>
+            <li>dApp architecture live at sgon3.app</li>
+            <li>Member dashboard, CRM, Associate Portal operational</li>
+            <li>17+ service verticals defined and accessible</li>
+            <li>Token acquisition infrastructure live</li>
+            <li>Associate network framework established</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="roadmap-item">
+        <div class="roadmap-dot">II</div>
+        <div class="roadmap-content">
+          <div class="roadmap-phase">Phase II — In Progress · 2026 H2</div>
+          <div class="roadmap-title">Institutional Client Acquisition & Partner Network Scaling</div>
+          <ul class="roadmap-items">
+            <li>First institutional vault deployments for family offices (CH, SG, DE)</li>
+            <li>Strategic partner agreements — private banks, legal firms, wealth managers</li>
+            <li>Associate network expansion: 50+ vetted participants across 10 countries</li>
+            <li>Independent security audit of QLV cryptographic implementation</li>
+            <li>NIST PQC compliance certification</li>
+            <li>SGN³ token formal launch and liquidity event</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="roadmap-item">
+        <div class="roadmap-dot">III</div>
+        <div class="roadmap-content">
+          <div class="roadmap-phase">Phase III · 2027</div>
+          <div class="roadmap-title">Ecosystem Expansion & Regulatory Alignment</div>
+          <ul class="roadmap-items">
+            <li>Formal regulatory engagement in Switzerland (FINMA), Singapore (MAS), UAE (ADGM)</li>
+            <li>Vault API for institutional integrations (prime brokers, custodians)</li>
+            <li>AI-enhanced predictive threat intelligence layer v2</li>
+            <li>Governance DAO activation — full token-holder voting on protocol parameters</li>
+            <li>Mobile-native client interface launch</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="roadmap-item">
+        <div class="roadmap-dot">IV</div>
+        <div class="roadmap-content">
+          <div class="roadmap-phase">Phase IV · 2028–2029</div>
+          <div class="roadmap-title">Protocol Maturity & Market Leadership</div>
+          <ul class="roadmap-items">
+            <li>$1B+ in assets under protection across the ecosystem</li>
+            <li>200+ associate network participants across 25+ countries</li>
+            <li>White-label vault licensing to financial institutions</li>
+            <li>SG0n³ Foundation established for protocol governance</li>
+            <li>Series A institutional funding round</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ §9 RISKS ══════════ -->
+<div id="risks" class="wp-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2 class="section-title">Risk Factors & Mitigations</h2>
+    </div>
+
+    <div class="risk-item">
+      <div class="risk-level risk-high">HIGH</div>
+      <div>
+        <div class="risk-title">Regulatory uncertainty — digital assets and token classification</div>
+        <div class="risk-desc">Securities regulators in multiple jurisdictions continue to evolve their treatment of utility tokens and digital asset platforms. Adverse regulatory determinations could restrict token functionality in certain markets.</div>
+        <div class="risk-mit">Mitigation: Proactive engagement with regulators in FINMA (CH), MAS (SG), and FCA (UK). Legal counsel in all primary markets. SGN³ designed as a utility token with service-access mechanics, not as a security or investment contract.</div>
+      </div>
+    </div>
+
+    <div class="risk-item">
+      <div class="risk-level risk-high">HIGH</div>
+      <div>
+        <div class="risk-title">Cryptographic implementation vulnerability</div>
+        <div class="risk-desc">Any flaw in the implementation of post-quantum cryptographic primitives could expose vault contents to attack.</div>
+        <div class="risk-mit">Mitigation: Third-party cryptographic audit by independent specialists. Adherence to NIST-standardized reference implementations. Formal verification of core vault components planned for Phase II.</div>
+      </div>
+    </div>
+
+    <div class="risk-item">
+      <div class="risk-level risk-med">MED</div>
+      <div>
+        <div class="risk-title">Talent and associate network scaling</div>
+        <div class="risk-desc">Delivering on the full service ecosystem requires scaling a qualified associate network. Vetting quality and geographic coverage may constrain growth rate.</div>
+        <div class="risk-mit">Mitigation: Staged associate onboarding with rigorous qualification standards. Revenue-share incentives designed to attract high-calibre practitioners. Strategic partner agreements supplement network capacity.</div>
+      </div>
+    </div>
+
+    <div class="risk-item">
+      <div class="risk-level risk-med">MED</div>
+      <div>
+        <div class="risk-title">Market adoption pace — institutional conservatism</div>
+        <div class="risk-desc">Family offices and institutional investors move slowly on security infrastructure changes. Sales cycles may be longer than projected.</div>
+        <div class="risk-mit">Mitigation: Concierge Audit product serves as a low-commitment entry point. Pilot deployments with strategic partners reduce adoption friction. NIST compliance positioning accelerates mandated migration timelines.</div>
+      </div>
+    </div>
+
+    <div class="risk-item">
+      <div class="risk-level risk-low">LOW</div>
+      <div>
+        <div class="risk-title">Technology obsolescence</div>
+        <div class="risk-desc">Post-quantum cryptographic standards may evolve as new vulnerabilities are discovered.</div>
+        <div class="risk-mit">Mitigation: Vault architecture is modular — cryptographic primitives are replaceable without client migration. Active participation in NIST PQC standardization process ensures early access to developments.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ §10 TEAM ══════════ -->
+<div id="team" class="wp-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <h2 class="section-title">Team & Advisors</h2>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:4px;padding:2rem;margin-bottom:1.5rem;">
+      <div style="display:flex;align-items:flex-start;gap:1.5rem;flex-wrap:wrap;">
+        <div style="width:64px;height:64px;border-radius:50%;background:var(--teal-dim);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:18px;color:var(--teal);flex-shrink:0;">BJ</div>
+        <div style="flex:1;min-width:200px;">
+          <div style="font-family:var(--serif);font-size:20px;font-weight:600;color:var(--text);">Barrett Johnson</div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--teal);margin-top:3px;letter-spacing:0.08em;">FOUNDER · ARCHITECT · CISO</div>
+          <p style="font-size:14px;color:var(--text3);margin-top:10px;line-height:1.7;">20+ years in high-value asset security. Designer of the SG0n³ Quantum Lattice Vault — a production multi-signature lattice-based cryptographic system protecting digital assets for high-net-worth clients. Deep expertise in adversarial threat modelling, cryptographic systems architecture, and executive protection. Practitioner background across physical and digital security environments provides rare full-spectrum insight.</p>
+          <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;">
+            <span style="font-family:var(--mono);font-size:10px;padding:3px 8px;border:1px solid var(--border2);border-radius:2px;color:var(--teal);">Quantum Cryptography</span>
+            <span style="font-family:var(--mono);font-size:10px;padding:3px 8px;border:1px solid var(--border2);border-radius:2px;color:var(--teal);">Multi-Sig Architecture</span>
+            <span style="font-family:var(--mono);font-size:10px;padding:3px 8px;border:1px solid var(--border2);border-radius:2px;color:var(--teal);">Threat Intelligence</span>
+            <span style="font-family:var(--mono);font-size:10px;padding:3px 8px;border:1px solid var(--border2);border-radius:2px;color:var(--teal);">HNW Asset Protection</span>
+            <span style="font-family:var(--mono);font-size:10px;padding:3px 8px;border:1px solid var(--border2);border-radius:2px;color:var(--teal);">dApp Architecture</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-label">Advisor & Partner Opportunities</div>
+      <p>SG0n³ is actively building its formal advisory board. We seek advisors with demonstrated networks in: private wealth and family office management (CH, SG, UAE); post-quantum cryptography research (NIST, academic); regulated digital asset custody (prime brokerage, institutional); and legal/compliance expertise in digital asset regulation. Qualified advisors receive SGN³ token allocations with standard vesting. Contact: <a href="https://sgon3.app/Contact" style="color:var(--teal);">sgon3.app/Contact</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ §11 CLOSING ══════════ -->
+<div id="closing" class="wp-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">11</span>
+      <h2 class="section-title">Closing Statement</h2>
+    </div>
+    <p class="section-lead">SG0n³ exists because the wealthiest, most exposed clients in the world deserve security infrastructure that is as sophisticated as the threats they face — not legacy solutions repurposed for a quantum-era problem.</p>
+    <p class="wp-p">The platform is live. The vault is deployed. The architecture is real. What SG0n³ seeks in strategic partners and investors is not validation of an idea, but acceleration of an already-operating ecosystem — the resources and relationships to move from a working system to a global standard.</p>
+    <p class="wp-p">The quantum threat is not speculative. The wealth management industry's exposure is not theoretical. And the window for establishing a defensible position in post-quantum digital asset security — before every major institution begins a forced migration — is measured in years, not decades.</p>
+    <p class="wp-p">SG0n³ is positioned to be the infrastructure that window opens into.</p>
+
+    <div class="callout gold" style="margin-top:2.5rem;">
+      <div class="callout-label">Partnership & Investment Enquiries</div>
+      <p>Qualified institutional investors, strategic partners, and family office principals may initiate confidential discussions through the platform at <strong style="color:var(--gold)">sgon3.app/Contact</strong> or through the Concierge Audit intake at <strong style="color:var(--gold)">sgon3.app/ConciergeAudit</strong>.<br><br>All enquiries are held in strict confidence. NDA available upon request prior to detailed technical disclosure.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<div class="wp-footer">
+  <div class="container">
+    <div style="font-size:13px;color:var(--teal);margin-bottom:8px;letter-spacing:0.1em;">SG0n³ · QUANTUM-RESISTANT DECENTRALIZED SECURITY</div>
+    <a href="https://sgon3.app">sgon3.app</a> &nbsp;·&nbsp; Barrett Johnson, Architect &nbsp;·&nbsp; Whitepaper v1.0 · May 2026<br>
+    <span style="font-size:9px;display:block;margin-top:8px;max-width:700px;margin-left:auto;margin-right:auto;line-height:1.7;">This document is confidential and intended solely for the recipient. It does not constitute an offer or solicitation to buy or sell any security. All projections are forward-looking and subject to risk. Past performance of any referenced technology or market is not indicative of future results. Recipients should conduct independent due diligence and seek qualified legal, financial, and technical counsel prior to making any investment or partnership decision.</span>
+  </div>
+</div>
+
+</body>
+</html>
